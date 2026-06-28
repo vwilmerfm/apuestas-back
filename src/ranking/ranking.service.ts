@@ -27,12 +27,27 @@ export class RankingService {
           if (p.golesLocal < p.golesVisitante) resultadoReal = 'VISITANTE';
 
           if (voto.pronostico === resultadoReal) {
-            puntos += 1;
+            let valorPuntos = 1;
+            const faseAjustada = p.fase.toUpperCase();
+
+            if (
+              faseAjustada.includes('FASE 16') ||
+              faseAjustada.includes('ELIMINATORIA')
+            )
+              valorPuntos = 2;
+            else if (faseAjustada.includes('OCTAVOS')) valorPuntos = 3;
+            else if (faseAjustada.includes('CUARTOS')) valorPuntos = 4;
+            else if (faseAjustada.includes('SEMIFINAL')) valorPuntos = 5;
+            else if (faseAjustada.includes('TERCER')) valorPuntos = 3;
+            else if (faseAjustada.includes('FINAL')) valorPuntos = 6;
+
+            puntos += valorPuntos;
           }
         }
       });
 
       return {
+        id: usuario.id,
         nombre: usuario.nombre,
         avatar: usuario.avatar || '👤',
         puntos: puntos,
