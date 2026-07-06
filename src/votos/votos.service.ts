@@ -10,14 +10,18 @@ export class VotosService {
   }
 
   async emitirVoto(usuarioId: number, partidoId: number, pronostico: string) {
+    /*
     const partido = await this.prisma.partido.findUnique({
       where: { id: partidoId },
     });
+    */
+    /*
     if (partido?.estado === 'FINALIZADO') {
       throw new BadRequestException(
         'El partido ya ha finalizado, no puedes votar.',
       );
     }
+     */
 
     return this.prisma.voto.upsert({
       where: {
